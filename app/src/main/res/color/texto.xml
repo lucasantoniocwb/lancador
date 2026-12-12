@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Lucas Antonio Ferreira de Oliveira. SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Verde fósforo; preto quando o item está pressionado (seleção invertida). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#FF000000" android:state_pressed="true" />
+    <item android:color="#FF33FF33" />
+</selector>
