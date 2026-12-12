@@ -37,6 +37,16 @@ como tela inicial; atalhos postos antes, em outro lançador, precisam ser postos
 
 Requer Android 16 (API 36) ou mais novo.
 
+## Compilar
+
+Precisa do JDK 17 ou mais novo e do SDK do Android com a plataforma 37.2 e as build-tools
+37.0.0. Informe onde está o SDK pela variável `ANDROID_HOME` ou num arquivo `local.properties`
+com a linha `sdk.dir=/caminho/do/sdk`. Depois rode:
+
+    ./gradlew assembleRelease
+
+O instalador sai em `app/build/outputs/apk/release/`.
+
 ## Arquivos
 
 - `Lista.kt`: a lista, mantida na memória enquanto o processo vive. Um fio próprio lê os
