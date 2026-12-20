@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (C) 2026 Lucas Antonio Ferreira de Oliveira. SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- Lançador. Nenhuma permissão, nenhum ícone, nenhuma rede. -->
+<!-- Lançador. Nenhum ícone; a aparência é a do sistema. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Previsão do tempo: rede e localização aproximada, só com a tela inicial à vista. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <!-- Torna visíveis os apps que aparecem na gaveta. Não é permissão. -->
     <queries>
@@ -11,14 +15,15 @@
         </intent>
     </queries>
 
+    <!-- Tema do próprio sistema: claro ou escuro conforme o aparelho, com barra de título. -->
     <application
         android:allowBackup="false"
         android:label="Lançador"
-        android:theme="@style/Tema">
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
 
         <activity
             android:name=".Principal"
-            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize"
             android:exported="true"
             android:launchMode="singleTask"
             android:resumeWhilePausing="true"
@@ -32,9 +37,15 @@
 
         <activity
             android:name=".Configurar"
-            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize"
             android:exported="false"
             android:label="Configurar tela" />
+
+        <activity
+            android:name=".Previsao"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:label="Previsão do tempo" />
 
         <!-- Recebe os pedidos de atalho de qualquer app e aceita todos. -->
         <activity

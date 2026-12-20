@@ -30,7 +30,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
-import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Handler
 import android.os.HandlerThread
@@ -38,7 +37,6 @@ import android.os.Looper
 import android.os.Process
 import android.os.UserHandle
 import android.provider.Settings
-import android.view.View
 import android.widget.ListView
 import java.text.Collator
 import java.util.Collections
@@ -54,7 +52,6 @@ class Item(
 }
 
 object Lista : LauncherApps.Callback(), Runnable, Comparator<Item> {
-    private const val VERDE = 0xFF33FF33.toInt()
     private const val OCULTOS = "ocultos"
 
     /** A tela principal, avisada quando a lista muda. */
@@ -188,13 +185,10 @@ object Lista : LauncherApps.Callback(), Runnable, Comparator<Item> {
         }
     }
 
-    /** A lista das duas telas: preta, sem divisórias, seleção em verde, abaixo das barras do sistema. */
+    /** A lista de cada tela, com a aparência do sistema, afastada das barras do sistema. */
     fun tela(a: Activity): ListView {
         val l = ListView(a)
         l.fitsSystemWindows = true
-        l.divider = null
-        l.selector = ColorDrawable(VERDE)
-        l.overScrollMode = View.OVER_SCROLL_NEVER
         a.setContentView(l)
         return l
     }
